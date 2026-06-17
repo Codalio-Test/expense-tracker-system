@@ -1,0 +1,63 @@
+model: Category
+slug: categories
+table: categories
+
+options:
+  belongs_to_organization: true
+  soft_deletes: true
+  audit_trail: true
+  pagination: true
+  per_page: 25
+
+columns:
+  name:
+    type: string
+    nullable: false
+    searchable: true
+    sortable: true
+  parent_id:
+    type: foreignId
+    foreign_model: Category
+    nullable: true
+    index: true
+  color:
+    type: string
+    nullable: true
+    default: "#14B8A6"
+  description:
+    type: text
+    nullable: true
+  business_only:
+    type: boolean
+    default: false
+  active:
+    type: boolean
+    default: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Category
+    foreign_key: parent_id
+  - type: hasMany
+    model: Category
+    foreign_key: parent_id
+  - type: hasMany
+    model: Expense
+  - type: hasMany
+    model: Budget
+  - type: hasMany
+    model: RecurringExpense
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy, trashed, restore, forceDelete]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  user:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

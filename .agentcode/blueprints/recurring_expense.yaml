@@ -1,0 +1,57 @@
+model: RecurringExpense
+slug: recurring_expenses
+table: recurring_expenses
+
+options:
+  belongs_to_organization: true
+  soft_deletes: true
+  audit_trail: true
+  pagination: true
+  per_page: 25
+
+columns:
+  name:
+    type: string
+    nullable: false
+    searchable: true
+  amount:
+    type: decimal
+    nullable: false
+    precision: 10
+    scale: 2
+  category_id:
+    type: foreignId
+    foreign_model: Category
+    nullable: false
+    index: true
+  frequency:
+    type: string
+    nullable: false
+    default: "monthly"
+  start_date:
+    type: date
+    nullable: false
+  end_date:
+    type: date
+    nullable: true
+  active:
+    type: boolean
+    default: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Category
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy, trashed, restore, forceDelete]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
+  user:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

@@ -1,0 +1,7 @@
+roles:
+  admin:
+    name: Admin
+    description: "System administrator with full access."
+  user:
+    name: User
+    description: "Standard user who can manage their own expenses, budgets, and categories."
