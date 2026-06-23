@@ -6,7 +6,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "./ui/input";
 import { Bell, Search } from "lucide-react";
 
-export default function AppHeader({ title = "Expense Tracker System" }: { title?: string }) {
+export default function AppHeader({ title = "exp track" }: { title?: string }) {
   const [searchValue, setSearchValue] = useState("");
   const [notificationCount, setNotificationCount] = useState(3);
 

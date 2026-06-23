@@ -44,7 +44,7 @@ export default function Layout() {
         <Sidebar collapsible="icon" variant="inset">
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="px-2 py-3 text-sm font-semibold">Expense Tracker System</SidebarGroupLabel>
+              <SidebarGroupLabel className="px-2 py-3 text-sm font-semibold">exp track</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {navigationLinks.map((item) => (
@@ -98,7 +98,7 @@ export default function Layout() {
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
-            <AppHeader title="Expense Tracker System" />
+            <AppHeader title="exp track" />
             <div className="w-full min-w-0 flex-1 px-4 py-4 pb-24 sm:px-6 md:pb-6">
               <Outlet />
             </div>
